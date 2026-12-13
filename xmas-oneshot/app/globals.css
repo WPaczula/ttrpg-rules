@@ -1,0 +1,76 @@
+:root {
+  --bg: #0b1f1a;
+  --bg2: #12302a;
+  --red: #c8102e;
+  --red-dark: #8f0b21;
+  --green: #1f6b4a;
+  --gold: #f4c95d;
+  --snow: #f6fbff;
+  --muted: #a9c4bb;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  color: var(--snow);
+  background: radial-gradient(circle at 50% -10%, #1d4a3d 0%, var(--bg) 60%) fixed;
+}
+.app {
+  position: relative; display: flex; flex-direction: column;
+  height: 100dvh; max-width: 760px; margin: 0 auto;
+}
+header {
+  padding: 14px 16px; text-align: center;
+  background: repeating-linear-gradient(135deg, var(--red) 0 14px, var(--snow) 14px 28px) bottom/100% 5px no-repeat, var(--bg2);
+  padding-bottom: 18px;
+}
+h1 { margin: 0; font-size: 1.25rem; color: var(--gold); letter-spacing: .03em; }
+main { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.bubble { max-width: 88%; padding: 12px 16px; border-radius: 16px; line-height: 1.5; font-size: .95rem; }
+.bubble.bot { background: rgba(246,251,255,.08); border: 1px solid rgba(244,201,93,.35); align-self: flex-start; }
+.bubble.user { background: var(--red); border: 1px solid var(--red-dark); margin-left: auto; width: fit-content; }
+.bubble.err { border-color: #ff7a7a; }
+.bubble h1, .bubble h2, .bubble h3 { color: var(--gold); margin: .2em 0 .4em; font-size: 1.1rem; }
+.bubble p { margin: .4em 0; } .bubble ol, .bubble ul { padding-left: 1.3em; margin: .4em 0; }
+.bubble strong { color: var(--gold); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chips button {
+  background: transparent; color: var(--snow); border: 1px solid var(--gold); border-radius: 999px;
+  padding: 6px 12px; cursor: pointer; font: inherit; font-size: .85rem;
+}
+.chips button:hover { background: rgba(244,201,93,.15); }
+form { display: flex; gap: 8px; padding: 12px 16px; background: var(--bg2); border-top: 1px solid rgba(244,201,93,.3); }
+textarea {
+  flex: 1; resize: none; max-height: 120px; padding: 10px 12px; border-radius: 12px; font: inherit;
+  background: #0d251f; color: var(--snow); border: 1px solid rgba(244,201,93,.4);
+}
+textarea:focus { outline: 2px solid var(--gold); }
+form > button {
+  background: var(--red); color: #fff; border: 0; border-radius: 12px; padding: 0 18px; font: inherit; font-weight: bold; cursor: pointer;
+}
+form > button:disabled { opacity: .5; cursor: default; }
+footer { padding: 6px 16px 10px; font-size: .7rem; color: var(--muted); text-align: center; background: var(--bg2); }
+footer a { color: var(--gold); }
+.card {
+  align-self: stretch; padding: 16px; border-radius: 16px;
+  background: linear-gradient(160deg, #fff8e7, #f5e6c4); color: #2a1a12;
+  border: 3px solid var(--red); box-shadow: 0 0 0 3px var(--gold), 0 10px 30px rgba(0,0,0,.4);
+}
+.card h2 { margin: 0; color: var(--red-dark); }
+.card .concept { font-style: italic; margin: 2px 0 8px; }
+.traits { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0; text-align: center; }
+.traits div { background: var(--green); color: #fff; border-radius: 8px; padding: 4px 0; display: flex; flex-direction: column; }
+.traits span { font-size: .65rem; opacity: .8; } .traits strong { font-size: 1.1rem; }
+.row { margin: 6px 0; font-size: .9rem; } .row .label { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--red-dark); }
+.backstory { font-size: .9rem; border-top: 1px dashed var(--red); padding-top: 8px; margin-bottom: 0; }
+/* falling snow */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .6;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 90px 120px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 160px 70px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 230px 180px, #fff 50%, transparent 51%);
+  background-size: 260px 220px; animation: fall 14s linear infinite; }
+@keyframes fall { to { background-position: 40px 220px; } }
+.app > *:not(.snow) { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .snow { animation: none; } }
