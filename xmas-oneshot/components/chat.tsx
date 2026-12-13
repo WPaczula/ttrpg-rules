@@ -30,6 +30,9 @@ type CharacterCard = {
   equipment: string[]
   experiences: string[]
   domainCards: string[]
+  hometown: string
+  northPoleRole: string
+  heartAndFlaw: string
   backstory: string
 }
 
@@ -48,6 +51,9 @@ function cardToText(c: CharacterCard) {
     `Ekwipunek: ${c.equipment.join("; ")}`,
     `Doświadczenia: ${c.experiences.map((e) => `${e} +2`).join("; ")}`,
     `Karty domen: ${c.domainCards.join("; ")}`,
+    `Pochodzenie: ${c.hometown}`,
+    `Na Biegunie Północnym: ${c.northPoleRole}`,
+    `Serce i słabość: ${c.heartAndFlaw}`,
     `Historia: ${c.backstory}`,
   ].join("\n")
 }
@@ -99,6 +105,9 @@ function Card({ c }: { c: CharacterCard }) {
       <Row label="Ekwipunek" items={c.equipment} />
       <Row label="Doświadczenia" items={c.experiences.map((e) => `${e} +2`)} />
       <Row label="Karty domen" items={c.domainCards} />
+      <Row label="Pochodzenie" items={[c.hometown]} />
+      <Row label="Na Biegunie Północnym" items={[c.northPoleRole]} />
+      <Row label="Serce i słabość" items={[c.heartAndFlaw]} />
       <p className="backstory">{c.backstory}</p>
       <CopyButton text={cardToText(c)} />
     </div>
