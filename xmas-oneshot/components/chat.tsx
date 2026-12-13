@@ -36,6 +36,49 @@ type CharacterCard = {
 const TRAITS: Record<string, string> = { agility: "ZWI", strength: "SIŁ", finesse: "FIN", instinct: "INS", presence: "PRE", knowledge: "WIE" }
 const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`)
 
+function cardToText(c: CharacterCard) {
+  const traits = Object.entries(c.traits)
+    .map(([k, v]) => `${TRAITS[k] ?? k} ${fmt(v)}`)
+    .join(", ")
+  return [
+    `🎁 ${c.name} — ${c.concept}`,
+    `Rasa: ${c.ancestry} | Społeczność: ${c.community} | Klasa: ${c.className} (${c.subclass})`,
+    `Cechy: ${traits}`,
+    `Cechy rasy: ${c.ancestryFeatures.join("; ")}`,
+    `Ekwipunek: ${c.equipment.join("; ")}`,
+    `Doświadczenia: ${c.experiences.map((e) => `${e} +2`).join("; ")}`,
+    `Karty domen: ${c.domainCards.join("; ")}`,
+    `Historia: ${c.backstory}`,
+  ].join("\n")
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [state, setState] = useState<"idle" | "ok" | "fail">("idle")
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setState("ok")
+    } catch {
+      const ta = document.createElement("textarea")
+      ta.value = text
+      document.body.appendChild(ta)
+      ta.select()
+      const ok = document.execCommand("copy")
+      ta.remove()
+      setState(ok ? "ok" : "fail")
+    }
+    setTimeout(() => setState("idle"), 2500)
+  }
+  return (
+    <>
+      <button type="button" className="copy" onClick={copy}>
+        {state === "ok" ? "✅ Skopiowano!" : state === "fail" ? "Nie udało się — zaznacz tekst ręcznie" : "📋 Kopiuj kartę"}
+      </button>
+      <p className="hint">Skopiuj kartę i wyślij ją Wojtkowi w wiadomości prywatnej.</p>
+    </>
+  )
+}
+
 function Card({ c }: { c: CharacterCard }) {
   return (
     <div className="card">
@@ -57,6 +100,7 @@ function Card({ c }: { c: CharacterCard }) {
       <Row label="Doświadczenia" items={c.experiences.map((e) => `${e} +2`)} />
       <Row label="Karty domen" items={c.domainCards} />
       <p className="backstory">{c.backstory}</p>
+      <CopyButton text={cardToText(c)} />
     </div>
   )
 }

@@ -74,3 +74,6 @@ footer a { color: var(--gold); }
 @keyframes fall { to { background-position: 40px 220px; } }
 .app > *:not(.snow) { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .snow { animation: none; } }
+.card .copy { width: 100%; margin-top: 8px; padding: 10px; border: 0; border-radius: 10px; background: var(--red); color: #fff; font: inherit; font-weight: bold; cursor: pointer; }
+.card .copy:hover { background: var(--red-dark); }
+.card .hint { margin: 6px 0 0; font-size: .75rem; text-align: center; color: var(--red-dark); }
