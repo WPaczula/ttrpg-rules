@@ -18,7 +18,7 @@ const WELCOME = `# 🎄 Witaj na Biegunie Północnym!
 
 Powiedz mi, **jakim świątecznym stworzeniem, bohaterem lub zabawką** chcesz zagrać w naszym świątecznym one-shocie — yeti, elfem, dziadkiem do orzechów, bałwanem, czymkolwiek. Dopasuję to do prawdziwej **rasy (ancestry), społeczności (community) i klasy** z Daggerheart i razem stworzymy Twoją postać. Mogę też tłumaczyć na polski wszystkie zasady i opisy z gry.
 
-*Bez rejestracji. Rozmowa zapisuje się tylko w Twojej przeglądarce (nie na serwerze) — możesz wrócić do niej później. Żeby zacząć od zera, kliknij „Zacznij od nowa” albo napisz mi o tym. Skopiuj gotową kartę i wyślij ją Wojtkowi.*`
+*Bez rejestracji. Rozmowa zapisuje się tylko w Twojej przeglądarce (nie na serwerze) — możesz wrócić do niej później. Żeby zacząć od zera, napisz mi o tym. Skopiuj gotową kartę i wyślij ją Wojtkowi.*`
 
 type CharacterCard = {
   name: string
@@ -196,18 +196,6 @@ export function Chat() {
       <div className="snow" aria-hidden />
       <header>
         <h1>❄️ Świąteczny one-shot — kreator postaci</h1>
-        {messages.length > 0 && (
-          <button
-            type="button"
-            className="reset"
-            disabled={busy}
-            onClick={() => {
-              if (window.confirm("Wyczyścić rozmowę i zacząć od zera?")) resetChat()
-            }}
-          >
-            ↺ Zacznij od nowa
-          </button>
-        )}
       </header>
 
       <main>
