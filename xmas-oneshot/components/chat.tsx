@@ -1,8 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { useChat } from "@ai-sdk/react"
+import { useChat, type UIMessage } from "@ai-sdk/react"
 import ReactMarkdown from "react-markdown"
+
+const STORAGE_KEY = "xmas-oneshot-chat-v1"
 
 const STARTERS = [
   "🧊 Yeti drwal",
@@ -16,7 +18,7 @@ const WELCOME = `# 🎄 Witaj na Biegunie Północnym!
 
 Powiedz mi, **jakim świątecznym stworzeniem, bohaterem lub zabawką** chcesz zagrać w naszym świątecznym one-shocie — yeti, elfem, dziadkiem do orzechów, bałwanem, czymkolwiek. Dopasuję to do prawdziwej **rasy (ancestry), społeczności (community) i klasy** z Daggerheart i razem stworzymy Twoją postać. Mogę też tłumaczyć na polski wszystkie zasady i opisy z gry.
 
-*Bez rejestracji. Nic nie jest zapisywane — skopiuj gotową kartę, zanim wyjdziesz.*`
+*Bez rejestracji. Rozmowa zapisuje się tylko w Twojej przeglądarce (nie na serwerze) — możesz wrócić do niej później. Żeby zacząć od zera, kliknij „Zacznij od nowa” albo napisz mi o tym. Skopiuj gotową kartę i wyślij ją Wojtkowi.*`
 
 type CharacterCard = {
   name: string
@@ -124,10 +126,55 @@ function Row({ label, items }: { label: string; items: string[] }) {
 }
 
 export function Chat() {
-  const { messages, sendMessage, status, error } = useChat()
+  const { messages, sendMessage, setMessages, status, error } = useChat()
+  const [loaded, setLoaded] = useState(false)
   const [input, setInput] = useState("")
   const endRef = useRef<HTMLDivElement>(null)
   const busy = status === "submitted" || status === "streaming"
+
+  // restore saved conversation (after mount, to avoid hydration mismatch)
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed) && parsed.length) setMessages(parsed as UIMessage[])
+      }
+    } catch {
+      /* ignore corrupt data */
+    }
+    setLoaded(true)
+  }, [setMessages])
+
+  // the assistant can ask for a reset via the reset_chat tool
+  const resetRequested = messages.some((m) =>
+    m.parts.some((p) => p.type === "tool-reset_chat" && p.state === "output-available"),
+  )
+
+  // save when a response has finished
+  useEffect(() => {
+    if (!loaded || busy || resetRequested) return
+    try {
+      if (messages.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
+    } catch {
+      /* storage full or blocked */
+    }
+  }, [messages, busy, loaded, resetRequested])
+
+  const resetChat = () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY)
+    } catch {
+      /* ignore */
+    }
+    setMessages([])
+    setInput("")
+  }
+
+  useEffect(() => {
+    if (resetRequested && !busy) resetChat()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resetRequested, busy])
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
@@ -136,6 +183,10 @@ export function Chat() {
   const send = (text: string) => {
     const t = text.trim()
     if (!t || busy) return
+    if (/^\/(clear|reset|nowa)$/i.test(t)) {
+      resetChat()
+      return
+    }
     sendMessage({ text: t })
     setInput("")
   }
@@ -145,6 +196,18 @@ export function Chat() {
       <div className="snow" aria-hidden />
       <header>
         <h1>❄️ Świąteczny one-shot — kreator postaci</h1>
+        {messages.length > 0 && (
+          <button
+            type="button"
+            className="reset"
+            disabled={busy}
+            onClick={() => {
+              if (window.confirm("Wyczyścić rozmowę i zacząć od zera?")) resetChat()
+            }}
+          >
+            ↺ Zacznij od nowa
+          </button>
+        )}
       </header>
 
       <main>

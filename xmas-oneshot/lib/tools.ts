@@ -89,6 +89,12 @@ export const tools = {
         .join("\n\n")
     },
   }),
+  reset_chat: tool({
+    description:
+      "Erase this conversation in the player's browser so they can start from scratch. Call ONLY when the player explicitly asks to clear/reset/restart the chat (e.g. 'zacznijmy od nowa', 'wyczyść czat'). Call it alone, with no other text in that turn.",
+    inputSchema: z.object({}),
+    execute: async () => "reset",
+  }),
   finalize_character: tool({
     description:
       "Show the finished character as a summary card. Call once, when every step is done. Nothing is saved anywhere — this only displays the card. All text fields in Polish; ancestry/community/class/subclass as 'Polish name (English SRD name)'.",
