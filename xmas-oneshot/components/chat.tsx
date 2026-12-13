@@ -153,7 +153,7 @@ export function Chat() {
         </div>
 
         {messages.map((m) => (
-          <div key={m.id}>
+          <div key={m.id} className="msg">
             {m.parts.map((p, i) => {
               if (p.type === "text" && p.text) {
                 return (

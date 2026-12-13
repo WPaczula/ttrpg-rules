@@ -79,3 +79,5 @@ footer a { color: var(--gold); }
 .card .hint { margin: 6px 0 0; font-size: .75rem; text-align: center; color: var(--red-dark); }
 textarea { min-width: 0; font-size: 16px; line-height: 1.3; overflow-x: hidden; }
 textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg { display: flex; flex-direction: column; gap: 12px; }
+.msg > .bubble.user { align-self: flex-end; margin-left: 0; }
