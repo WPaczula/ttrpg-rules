@@ -62,7 +62,7 @@ export const tools = {
   }),
   finalize_character: tool({
     description:
-      "Show the finished character as a summary card. Call once, when every step is done. Nothing is saved anywhere — this only displays the card.",
+      "Show the finished character as a summary card. Call once, when every step is done. Nothing is saved anywhere — this only displays the card. All text fields in Polish; ancestry/community/class/subclass as 'Polish name (English SRD name)'.",
     inputSchema: z.object({
       name: z.string(),
       concept: z.string().describe("One-line Christmas concept, e.g. 'Yeti lumberjack of the North Pole'"),

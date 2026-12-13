@@ -5,18 +5,18 @@ import { useChat } from "@ai-sdk/react"
 import ReactMarkdown from "react-markdown"
 
 const STARTERS = [
-  "🧊 A yeti lumberjack",
-  "🪖 A nutcracker guardian",
-  "🧝 A sneaky workshop elf",
-  "🦌 A reindeer-rider ranger",
-  "🎁 A living toy come to life",
+  "🧊 Yeti drwal",
+  "🪖 Dziadek do orzechów strażnik",
+  "🧝 Chytry elf z warsztatu",
+  "🦌 Łowca na reniferze",
+  "🎁 Ożywiona zabawka",
 ]
 
-const WELCOME = `# 🎄 Welcome to the North Pole!
+const WELCOME = `# 🎄 Witaj na Biegunie Północnym!
 
-Tell me what **festive creature, hero or toy** you want to play in our Christmas one-shot — a yeti, an elf, a nutcracker, a snowman, anything. I'll match it to a real Daggerheart **ancestry, community and class** and we'll build your character together.
+Powiedz mi, **jakim świątecznym stworzeniem, bohaterem lub zabawką** chcesz zagrać w naszym świątecznym one-shocie — yeti, elfem, dziadkiem do orzechów, bałwanem, czymkolwiek. Dopasuję to do prawdziwej **rasy (ancestry), społeczności (community) i klasy** z Daggerheart i razem stworzymy Twoją postać. Mogę też tłumaczyć na polski wszystkie zasady i opisy z gry.
 
-*No sign-up. Nothing is saved — copy your finished card before you leave.*`
+*Bez rejestracji. Nic nie jest zapisywane — skopiuj gotową kartę, zanim wyjdziesz.*`
 
 type CharacterCard = {
   name: string
@@ -33,6 +33,7 @@ type CharacterCard = {
   backstory: string
 }
 
+const TRAITS: Record<string, string> = { agility: "ZWI", strength: "SIŁ", finesse: "FIN", instinct: "INS", presence: "PRE", knowledge: "WIE" }
 const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`)
 
 function Card({ c }: { c: CharacterCard }) {
@@ -46,15 +47,15 @@ function Card({ c }: { c: CharacterCard }) {
       <div className="traits">
         {Object.entries(c.traits).map(([k, v]) => (
           <div key={k}>
-            <span>{k.slice(0, 3).toUpperCase()}</span>
+            <span>{TRAITS[k] ?? k.slice(0, 3).toUpperCase()}</span>
             <strong>{fmt(v)}</strong>
           </div>
         ))}
       </div>
-      <Row label="Ancestry features" items={c.ancestryFeatures} />
-      <Row label="Equipment" items={c.equipment} />
-      <Row label="Experiences" items={c.experiences.map((e) => `${e} +2`)} />
-      <Row label="Domain cards" items={c.domainCards} />
+      <Row label="Cechy rasy" items={c.ancestryFeatures} />
+      <Row label="Ekwipunek" items={c.equipment} />
+      <Row label="Doświadczenia" items={c.experiences.map((e) => `${e} +2`)} />
+      <Row label="Karty domen" items={c.domainCards} />
       <p className="backstory">{c.backstory}</p>
     </div>
   )
@@ -90,7 +91,7 @@ export function Chat() {
     <div className="app">
       <div className="snow" aria-hidden />
       <header>
-        <h1>❄️ Christmas One-Shot Character Chat</h1>
+        <h1>❄️ Świąteczny one-shot — kreator postaci</h1>
       </header>
 
       <main>
@@ -99,7 +100,7 @@ export function Chat() {
           {messages.length === 0 && (
             <div className="chips">
               {STARTERS.map((s) => (
-                <button key={s} onClick={() => send(`I'd like to play ${s.slice(3).toLowerCase()}.`)}>
+                <button key={s} onClick={() => send(`Chcę zagrać: ${s.slice(3).toLowerCase()}.`)}>
                   {s}
                 </button>
               ))}
@@ -121,7 +122,7 @@ export function Chat() {
                 return p.state === "output-available" ? (
                   <Card key={i} c={p.output as CharacterCard} />
                 ) : (
-                  <div key={i} className="bubble bot">Wrapping your character… 🎀</div>
+                  <div key={i} className="bubble bot">Pakuję Twoją postać… 🎀</div>
                 )
               }
               return null
@@ -130,7 +131,7 @@ export function Chat() {
         ))}
 
         {status === "submitted" && <div className="bubble bot dots">🎄 …</div>}
-        {error && <div className="bubble bot err">Something went wrong. Try again in a moment.</div>}
+        {error && <div className="bubble bot err">Coś poszło nie tak. Spróbuj za chwilę.</div>}
         <div ref={endRef} />
       </main>
 
@@ -143,7 +144,7 @@ export function Chat() {
         <textarea
           value={input}
           rows={1}
-          placeholder={busy ? "Santa's elves are thinking…" : "Describe your festive character…"}
+          placeholder={busy ? "Elfy Mikołaja myślą…" : "Opisz swoją świąteczną postać…"}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
@@ -152,11 +153,11 @@ export function Chat() {
             }
           }}
         />
-        <button type="submit" disabled={busy || !input.trim()}>Send 🎁</button>
+        <button type="submit" disabled={busy || !input.trim()}>Wyślij 🎁</button>
       </form>
       <footer>
-        Uses material from the Daggerheart SRD 1.0, © Critical Role, LLC under the{" "}
-        <a href="https://darringtonpress.com/license/">DPCGL</a>. Not affiliated with Critical Role or Darrington Press.
+        Korzysta z materiałów Daggerheart SRD 1.0, © Critical Role, LLC na licencji{" "}
+        <a href="https://darringtonpress.com/license/">DPCGL</a>. Tłumaczenie nieoficjalne; bez związku z Critical Role i Darrington Press.
       </footer>
     </div>
   )
