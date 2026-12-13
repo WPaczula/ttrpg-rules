@@ -188,7 +188,7 @@ export function Chat() {
         <textarea
           value={input}
           rows={1}
-          placeholder={busy ? "Elfy Mikołaja myślą…" : "Opisz swoją świąteczną postać…"}
+          placeholder={busy ? "Myślę…" : "Opisz postać…"}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {

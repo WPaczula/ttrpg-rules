@@ -77,3 +77,5 @@ footer a { color: var(--gold); }
 .card .copy { width: 100%; margin-top: 8px; padding: 10px; border: 0; border-radius: 10px; background: var(--red); color: #fff; font: inherit; font-weight: bold; cursor: pointer; }
 .card .copy:hover { background: var(--red-dark); }
 .card .hint { margin: 6px 0 0; font-size: .75rem; text-align: center; color: var(--red-dark); }
+textarea { min-width: 0; font-size: 16px; line-height: 1.3; overflow-x: hidden; }
+textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
