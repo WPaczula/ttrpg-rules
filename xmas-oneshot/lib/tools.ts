@@ -3,6 +3,8 @@ import { z } from "zod"
 import {
   SRD_ANCESTRIES,
   SRD_CLASSES,
+  SRD_DOMAIN_CARDS,
+  SRD_DOMAINS,
   SRD_COMMUNITIES,
   SRD_SUBCLASSES,
 } from "@/lib/srd-data"
@@ -58,6 +60,33 @@ export const tools = {
       const s = find(SRD_SUBCLASSES, name)
       if (!s) return `Unknown subclass. Valid: ${SRD_SUBCLASSES.map((x) => x.name).join(", ")}`
       return `${s.name} — ${s.description}\nSpellcast trait: ${s.spellcastTrait}\nFoundation:\n${feats(s.foundation)}`
+    },
+  }),
+  list_domain_cards: tool({
+    description:
+      "List the domain cards of one domain (name, level, recall cost), up to a maximum level. Use for level-1 characters with maxLevel 1.",
+    inputSchema: z.object({
+      domain: z.string().describe("e.g. Blade, Bone, Grace, Codex, Splendor, Midnight, Sage, Arcana, Valor"),
+      maxLevel: z.number().int().min(1).max(10).default(1),
+    }),
+    execute: async ({ domain, maxLevel }) => {
+      const d = find(SRD_DOMAINS, domain)
+      if (!d) return `Unknown domain. Valid: ${SRD_DOMAINS.map((x) => x.name).join(", ")}`
+      const cards = SRD_DOMAIN_CARDS.filter(
+        (c) => c.domain.toLowerCase() === d.name.toLowerCase() && c.level <= maxLevel,
+      )
+      return `${d.name}: ${d.description}\n` + cards.map((c) => `- ${c.name} (level ${c.level}, recall ${c.recallCost})`).join("\n")
+    },
+  }),
+  lookup_domain_card: tool({
+    description: "Get the full text of one domain card by exact name.",
+    inputSchema: z.object({ name: z.string().describe("e.g. Whirlwind") }),
+    execute: async ({ name }) => {
+      const matches = SRD_DOMAIN_CARDS.filter((c) => c.name.toLowerCase() === name.trim().toLowerCase())
+      if (!matches.length) return "Card not found. Use list_domain_cards to see valid names."
+      return matches
+        .map((c) => `${c.name} — ${c.domain}, level ${c.level}, recall cost ${c.recallCost}\n${c.description}`)
+        .join("\n\n")
     },
   }),
   finalize_character: tool({
